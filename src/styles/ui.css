@@ -256,6 +256,8 @@
   min-width: 0;
   max-width: 44px;
   height: 54px;
+  /* Browser button padding would skew the flex widths and squeeze the wide keys. */
+  padding: 0;
   border: 0;
   border-radius: var(--r-sm);
   background: var(--paper-2);
@@ -268,7 +270,8 @@
   transition: background-color var(--dur), transform 80ms;
 }
 .kb__key:active:not(:disabled) { transform: translateY(1px); background: var(--line); }
-.kb__key--wide { flex: 1.5 1 0; max-width: 68px; font-size: var(--fs-xs); letter-spacing: 0.04em; }
+/* Sentence case so the Enter label fits inside its key on a 320px phone. */
+.kb__key--wide { flex: 1.5 1 0; max-width: 68px; font-size: clamp(0.75rem, 3.4vw, 0.875rem); text-transform: none; }
 .kb__key[data-state='correct'] { background: var(--moss); color: #fff; box-shadow: none; }
 .kb__key[data-state='present'] { background: var(--ochre); color: #1c2420; box-shadow: none; }
 .kb__key[data-state='absent'] { background: transparent; color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line); }

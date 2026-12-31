@@ -332,12 +332,33 @@ export function isValidPuzzle(p: Puzzle): boolean {
  * the same story never runs on consecutive days within a block. The v1 cycle
  * uses the first SCENARIO_CYCLE entries; growing it would change past
  * editions, so new scenarios belong in a v2 generator.
+ *
+ * Shuffling each block alone let a story from the end of one block come back a
+ * day or two into the next. From SPACED_FROM_BLOCK (2027-01-23) the stories
+ * that closed the previous block are held out of the opening SCENARIO_HOLD
+ * days, so a story always rests at least that long. Earlier dates are unchanged.
  */
 export const SCENARIO_CYCLE = 24;
+export const SPACED_FROM_BLOCK = 6;
+export const SCENARIO_HOLD = 11;
+
+function scenarioOrder(block: number): number[] {
+  const shuffled = (b: number) =>
+    createRng(`deduction:scenes:v1:${b}`).shuffle(Array.from({ length: SCENARIO_CYCLE }, (_, i) => i));
+  if (block < SPACED_FROM_BLOCK) return shuffled(block);
+  let order = shuffled(SPACED_FROM_BLOCK - 1);
+  for (let b = SPACED_FROM_BLOCK; b <= block; b++) {
+    const recent = new Set(order.slice(-SCENARIO_HOLD));
+    const next = shuffled(b);
+    const opening = next.filter((s) => !recent.has(s)).slice(0, SCENARIO_HOLD);
+    order = [...opening, ...next.filter((s) => !opening.includes(s))];
+  }
+  return order;
+}
+
 export function scenarioFor(date: EditionDate): Scenario {
   const day = dayNumber(date);
-  const block = Math.floor(day / SCENARIO_CYCLE);
-  const order = createRng(`deduction:scenes:v1:${block}`).shuffle(Array.from({ length: SCENARIO_CYCLE }, (_, i) => i));
+  const order = scenarioOrder(Math.floor(day / SCENARIO_CYCLE));
   return SCENARIOS[order[((day % SCENARIO_CYCLE) + SCENARIO_CYCLE) % SCENARIO_CYCLE]];
 }
 

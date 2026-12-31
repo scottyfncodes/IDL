@@ -13,15 +13,17 @@ export function lightForHour(hour: number): Light {
   return 'night';
 }
 
+// Kept clear of the date at every width: high suns sit in the corner above it,
+// low ones on the hills beneath, right of a day number that wrapped.
 const SUN: Record<Light, [number, number, number]> = {
-  dawn: [62, 96, 15],
-  day: [334, 22, 15],
+  dawn: [136, 96, 15],
+  day: [352, -53, 15],
   dusk: [376, 118, 16],
-  night: [338, 20, 12],
+  night: [352, -53, 12],
 };
 
 const STARS: [number, number, number][] = [
-  [212, -40, 1.1], [246, -14, 0.8], [282, -52, 1], [310, 2, 0.7], [372, -30, 1.2], [230, 30, 0.7], [380, 48, 0.8], [196, 4, 0.6], [260, 58, 0.7],
+  [212, -40, 1.1], [246, -14, 0.8], [282, -52, 1], [310, 2, 0.7], [398, -8, 1.2], [230, 30, 0.7], [380, 48, 0.8], [196, 4, 0.6], [260, 58, 0.7],
   [430, -20, 1], [470, 24, 0.8], [520, -46, 1.1], [560, 10, 0.7], [-60, -50, 0.8], [-120, 10, 1], [-170, -30, 0.7],
 ];
 

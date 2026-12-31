@@ -16,6 +16,7 @@
 /* ---------- Setup ---------- */
 .mn-setup { display: grid; gap: var(--s-3); justify-items: center; }
 .mn-setup .segmented { width: 100%; max-width: 360px; }
+.mn-setup .segmented__opt { flex: 1; }
 .mn-switch {
   display: inline-flex;
   align-items: center;
@@ -177,3 +178,14 @@
 .mn-mode__opt--flag[aria-pressed='true'] { background: var(--clay-soft); color: var(--clay); box-shadow: inset 0 0 0 1.5px var(--clay); }
 .mn-mode__icon { width: 22px; height: 22px; }
 .mn-mode__opt--flag .mn-mode__icon { color: var(--clay); }
+
+/* ---------- Short phones ---------- */
+/* On short phones the whole small field sits above the dock, setup included. */
+@media (max-height: 740px) {
+  .game-body.mn-body { padding-top: var(--s-2); gap: var(--s-2); }
+  .mn-setup { gap: var(--s-1); }
+  .mn-dock { padding-bottom: calc(var(--s-2) + var(--safe-bottom)); }
+  .mn-board.is-small {
+    max-width: clamp(var(--mn-cols) * 36px, 100svh - 344px - var(--safe-top) - var(--safe-bottom), var(--mn-cols) * 46px);
+  }
+}
