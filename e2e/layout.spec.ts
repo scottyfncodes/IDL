@@ -111,6 +111,94 @@ test.describe('short phone (375×667)', () => {
   }
 });
 
+test.describe('Mines on a phone', () => {
+  test.beforeEach(() => test.skip(test.info().project.name !== 'iphone', 'phone-sized layout checks'));
+
+  for (const viewport of [{ width: 375, height: 667 }, { width: 390, height: 664 }, { width: 360, height: 640 }]) {
+    test(`the small field sits above the dock without scrolling at ${viewport.width}×${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/#/play/mines');
+      const board = await box(page, '.mn-board');
+      const dock = await box(page, '.mn-dock');
+      expect(board.y + board.height).toBeLessThanOrEqual(dock.y);
+      expect((await box(page, '.mn-cell')).width).toBeGreaterThanOrEqual(36);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(0);
+      await noHorizontalOverflow(page);
+    });
+  }
+
+  for (const size of ['Medium', 'Large']) {
+    test(`the last row of the ${size.toLowerCase()} field scrolls clear of the dock`, async ({ page }) => {
+      await page.goto('/#/play/mines');
+      await page.getByRole('button', { name: size }).or(page.getByRole('radio', { name: size })).first().click();
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const board = await box(page, '.mn-board');
+      const dock = await box(page, '.mn-dock');
+      expect(board.y + board.height).toBeLessThanOrEqual(dock.y);
+      expect((await box(page, '.mn-cell')).width).toBeGreaterThanOrEqual(36);
+    });
+  }
+});
+
+test('the Enter label fits inside its key at every phone width', async ({ page }) => {
+  test.skip(test.info().project.name !== 'iphone', 'phone-sized layout checks');
+  await page.goto('/#/daily/wordcraft');
+  for (const width of [320, 360, 375, 390, 430]) {
+    await page.setViewportSize({ width, height: 700 });
+    const room = await page.locator('.kb__key--wide').first().evaluate((key) => {
+      const range = document.createRange();
+      range.selectNodeContents(key);
+      return key.getBoundingClientRect().width - range.getBoundingClientRect().width;
+    });
+    expect(room, `at ${width}px`).toBeGreaterThanOrEqual(4);
+  }
+});
+
+for (const [light, hour] of [['dawn', 6], ['day', 12], ['dusk', 18], ['night', 22]] as const) {
+  test(`Today's date never touches the ${light} sky's sun or moon`, async ({ page }) => {
+    test.skip(test.info().project.name !== 'iphone', 'sets its own widths');
+    await page.clock.setFixedTime(new Date(2026, 11, 31, hour));
+    await page.goto('/#/');
+    await expect(page.locator(`.hero[data-light="${light}"]`)).toBeVisible();
+    for (const width of [320, 360, 375, 390, 430, 600, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const touching = await page.evaluate((light) => {
+        // The rise animation would move the disc while it is measured.
+        for (const a of document.getAnimations()) a.finish?.call(a);
+        const hero = document.querySelector('.hero')!;
+        const disc = hero.querySelector('.art-sun circle:last-child')!.getBoundingClientRect();
+        const cx = disc.x + disc.width / 2;
+        const cy = disc.y + disc.height / 2;
+        const area = hero.getBoundingClientRect();
+        const bad: string[] = [];
+        // At dusk the sun is setting behind the hills at the frame's edge, by design.
+        if (light !== 'dusk' && (disc.right > area.right || disc.top < area.top || disc.left < area.left)) bad.push('disc cropped');
+        const [weekday, day] = hero.querySelectorAll('.edition-head__date span');
+        const texts: [Element, string[]][] = [
+          [hero.querySelector('.eyebrow')!, ['Today’s edition · No. 1234']],
+          [weekday, ['Wednesday']],
+          [day, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+            .flatMap((m) => Array.from({ length: 31 }, (_, i) => `${m} ${i + 1}`))],
+        ];
+        const range = document.createRange();
+        for (const [el, values] of texts) {
+          for (const value of values) {
+            el.textContent = value;
+            range.selectNodeContents(el);
+            for (const r of range.getClientRects()) {
+              const dx = Math.max(r.left - cx, 0, cx - r.right);
+              const dy = Math.max(r.top - cy, 0, cy - r.bottom);
+              if (Math.hypot(dx, dy) < disc.width / 2 + 6) bad.push(value);
+            }
+          }
+        }
+        return bad;
+      }, light);
+      expect(touching, `at ${width}px`).toEqual([]);
+    }
+  });
+}
+
 test.describe('smallest phone (320×568)', () => {
   test.beforeEach(() => test.skip(test.info().project.name !== 'iphone', 'phone-sized layout checks'));
   test.use({ ...SHORT_PHONE, viewport: { width: 320, height: 568 } });

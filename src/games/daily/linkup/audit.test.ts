@@ -8,7 +8,7 @@ const sorted = (w: string) => [...wordKey(w).replace(/[^A-Z]/g, '')].sort().join
 
 describe('linkup content audit', () => {
   it('never changes a puzzle that has already shipped', () => {
-    expect(published.puzzles.length).toBeGreaterThanOrEqual(84);
+    expect(published.puzzles.length).toBeGreaterThanOrEqual(380);
     published.puzzles.forEach((line, i) => expect(fingerprint(POOL[i])).toBe(line));
   });
 
@@ -23,8 +23,10 @@ describe('linkup content audit', () => {
     expect(puzzleFor(POOL, '2026-11-23').id).toBe('L084');
   });
 
-  it('has a runway of at least 180 puzzles', () => {
-    expect(POOL.length).toBeGreaterThanOrEqual(180);
+  it('has a runway of a year from launch before anything repeats', () => {
+    expect(POOL.length).toBeGreaterThanOrEqual(380);
+    const year = Array.from({ length: 365 }, (_, i) => puzzleFor(POOL, addDays(LAUNCH_DATE, i)).id);
+    expect(new Set(year).size).toBe(365);
   });
 
   it('has no word that also fits another group in the same puzzle, unless reviewed', () => {

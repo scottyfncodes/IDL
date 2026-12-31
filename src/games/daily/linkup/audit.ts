@@ -116,6 +116,9 @@ export function fingerprint(p: LinkupPuzzle): string {
  * complete groups. Key is `${puzzleId}:${WORD}`; the value says why.
  */
 export const REVIEWED_RED_HERRINGS: Record<string, string> = {
+  'L066:COFFEE': 'Coffee is a shade of brown, not purple, and ___ bean has no other fourth (KIDNEY, JELLY, BROAD).',
+  'L068:COURT': 'Sport is played on a court, but Royalty has no other fourth (CROWN, THRONE, SCEPTRE).',
+  'L081:KITE': 'A kite is a bird of prey, not a garden bird, and Things that fly has no other fourth (TIME, SPARKS, FLAG).',
   'L064:PLUM': 'Plum is a stone fruit, but the stone-fruit group is complete without it and "Rhymes with SUM" has no other fourth (DRUM is needed for Percussion).',
   'L083:ANT': 'Ant is an insect, but Small insects is complete (FLY, BEE, GNAT, MOTH) and ___hill has no other fourth (MOLE, DOWN, UP, ANT).',
   // Deliberate red herrings in L085–L194: each is a fifth plausible member of
@@ -130,4 +133,5 @@ export const REVIEWED_RED_HERRINGS: Record<string, string> = {
   'L119:CRICKET': 'Cricket is an insect, but Sports has no other fourth (POLO, LACROSSE, FENCING) once SQUASH goes to Squeeze in.',
   'L167:COBRA': 'Cobra is a snake, but Yoga poses has no other fourth (LOTUS, TREE, WARRIOR), so Snakes is PYTHON, VIPER, MAMBA, BOA.',
   'L119:SQUASH': 'Squash is a sport, but Squeeze in has no other fourth (CRAM, WEDGE, STUFF).',
+  'L363:SALMON': 'Salmon is a pink, never a hair colour, and With your sushi needs it beside WASABI, SEAWEED and SOY SAUCE.',
 };

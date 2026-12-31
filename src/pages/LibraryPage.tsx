@@ -140,10 +140,22 @@ function Preferences() {
         />
       </div>
       <div className="pref-note">
-        <h3>Your data stays on this device</h3>
+        <h3>Your progress stays on this device</h3>
         <p className="muted">
-          idl has no accounts and sends nothing anywhere. Progress lives in this browser’s storage. Clearing website data (or, on
-          iPhone, long periods without opening idl) can remove it. Adding idl to your Home Screen keeps it safest.
+          idl has no accounts. Answers, scores and saved games live in this browser’s storage and are never sent anywhere. Clearing
+          website data (or, on iPhone, long periods without opening idl) can remove them. Adding idl to your Home Screen keeps them
+          safest.
+        </p>
+      </div>
+      <div className="pref-note">
+        <h3>What idl counts</h3>
+        <p className="muted">
+          To learn which games get played, idl reports each screen you open to HaveAnApp Pulse, our usage counter. It also notes the
+          site that sent you here, your country and whether you use a touchscreen. It uses no cookies and never asks who you are.
+        </p>
+        <p className="muted">
+          Outside the UK, Switzerland and the European Economic Area, it also keeps a random number in this browser, replaced after 90
+          days, to recognise a return visit. If your browser sends Do Not Track or Global Privacy Control, nothing is counted.
         </p>
       </div>
       <div className="button-row button-row--start">

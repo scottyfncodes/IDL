@@ -10,7 +10,12 @@ collection of original daily puzzles and pass-and-play games, by HaveAnApp.
 - **Library** — the playable archive of every past edition, your shelf of
   results, and preferences.
 
-No accounts, no ads, no tracking, no server. Progress is stored on the device.
+No accounts and no ads. Progress is stored on the device and never leaves it.
+Screen views are counted by HaveAnApp Pulse (the script in `index.html`): no
+cookies, no answers or scores, and nothing at all when the browser sends Do Not
+Track or Global Privacy Control. Outside the EEA, UK and Switzerland it also
+keeps a random returning-visitor id in local storage, replaced after 90 days.
+The Library page tells players the same thing; change both together.
 
 ## Stack
 

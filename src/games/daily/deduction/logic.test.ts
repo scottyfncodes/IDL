@@ -20,6 +20,9 @@ import {
   refutingClue,
   resultGrid,
   scenarioFor,
+  SCENARIO_CYCLE,
+  SCENARIO_HOLD,
+  SPACED_FROM_BLOCK,
   scoreText,
   status,
   toggleRuledOut,
@@ -141,6 +144,25 @@ describe('content', () => {
     for (let i = 0; i < 24 * 4; i += 24) {
       const titles = Array.from({ length: 24 }, (_, k) => scenarioFor(addDays(LAUNCH_DATE, i + k)).title);
       expect(new Set(titles).size).toBe(24);
+    }
+  });
+  it('never brings a story back within twelve days once cycles are spaced', () => {
+    const start = addDays(LAUNCH_DATE, SPACED_FROM_BLOCK * SCENARIO_CYCLE);
+    expect(start).toBe('2027-01-23');
+    const lastSeen = new Map<string, number>();
+    // Start one cycle early, so the join between old and new cycles counts too.
+    for (let k = -SCENARIO_CYCLE; k < 365 * 4; k++) {
+      const title = scenarioFor(addDays(start, k)).title;
+      const before = lastSeen.get(title);
+      if (before !== undefined) expect(k - before).toBeGreaterThan(SCENARIO_HOLD);
+      lastSeen.set(title, k);
+    }
+  });
+  it('leaves every edition before 2027-01-23 on the story it was published with', () => {
+    for (let day = 0; day < SPACED_FROM_BLOCK * SCENARIO_CYCLE; day++) {
+      const block = Math.floor(day / SCENARIO_CYCLE);
+      const order = createRng(`deduction:scenes:v1:${block}`).shuffle(Array.from({ length: SCENARIO_CYCLE }, (_, i) => i));
+      expect(scenarioFor(addDays(LAUNCH_DATE, day))).toBe(SCENARIOS[order[day % SCENARIO_CYCLE]]);
     }
   });
 });

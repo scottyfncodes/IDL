@@ -71,6 +71,14 @@ for (const id of DAILY) {
   });
 }
 
+test('the Library says what stays on the device and what is counted', async ({ page }) => {
+  await page.goto('/#/library');
+  await expect(page.getByRole('heading', { name: 'Your progress stays on this device' })).toBeVisible();
+  await expect(page.getByText(/reports each screen you open to HaveAnApp Pulse/)).toBeVisible();
+  await expect(page.getByText(/Do Not Track or Global Privacy Control, nothing is counted/)).toBeVisible();
+  await expect(page.getByText(/sends nothing anywhere/)).toHaveCount(0);
+});
+
 test('future editions are not playable', async ({ page }) => {
   await page.goto('/#/daily/linkup/2099-01-01');
   await expect(page.getByRole('heading', { name: 'Not published yet' })).toBeVisible();

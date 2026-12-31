@@ -1,0 +1,27 @@
+{
+  "public/icons/apple-touch-icon.png": {
+    "license": "first-party",
+    "first_party": true,
+    "attribution": "Original to idl: rendered by scripts/build-icons.mjs from the wordmark set in Fraunces (SIL OFL 1.1, which permits embedding in images)."
+  },
+  "public/icons/favicon-64.png": {
+    "license": "first-party",
+    "first_party": true,
+    "attribution": "Original to idl: rendered by scripts/build-icons.mjs from the wordmark set in Fraunces (SIL OFL 1.1, which permits embedding in images)."
+  },
+  "public/icons/icon-192.png": {
+    "license": "first-party",
+    "first_party": true,
+    "attribution": "Original to idl: rendered by scripts/build-icons.mjs from the wordmark set in Fraunces (SIL OFL 1.1, which permits embedding in images)."
+  },
+  "public/icons/icon-512.png": {
+    "license": "first-party",
+    "first_party": true,
+    "attribution": "Original to idl: rendered by scripts/build-icons.mjs from the wordmark set in Fraunces (SIL OFL 1.1, which permits embedding in images)."
+  },
+  "public/icons/icon-maskable-512.png": {
+    "license": "first-party",
+    "first_party": true,
+    "attribution": "Original to idl: rendered by scripts/build-icons.mjs from the wordmark set in Fraunces (SIL OFL 1.1, which permits embedding in images)."
+  }
+}

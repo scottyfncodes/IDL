@@ -347,7 +347,7 @@ export default function Mines() {
       </div>
 
       <div
-        className={`mn-board no-select is-${field.status}${flagMode ? ' is-flagmode' : ''}`}
+        className={`mn-board no-select is-${game.size} is-${field.status}${flagMode ? ' is-flagmode' : ''}`}
         style={boardStyle}
         role="grid"
         aria-label="Mine field"
